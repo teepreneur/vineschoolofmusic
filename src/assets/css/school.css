@@ -33,6 +33,12 @@
   .programme:nth-child(even) { padding-left: 0; border-left: 0; }
 }
 
+/* Ways to learn */
+.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.ways article { background: var(--card); border: 1px solid var(--line); border-left: 8px solid var(--leaf-500); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.ways p { color: var(--ink-soft); font-size: 1rem; }
+@media (max-width: 760px) { .ways { grid-template-columns: 1fr; } }
+
 /* Growth path: one stem, four stages */
 .path { background: var(--leaf-200); }
 .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
