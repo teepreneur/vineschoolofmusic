@@ -34,6 +34,11 @@ def build(page):
     html = re.sub(r'<link rel="stylesheet" href="((?:\.\./)?assets/[^"]+)">', css, html)
     html = re.sub(r'<script src="((?:\.\./)?assets/[^"]+)"></script>', js, html)
     html = re.sub(r'<link rel="icon" href="((?:\.\./)?assets/[^"]+)"[^>]*>', icon, html)
+    def img(m):
+        data = base64.b64encode(read(m.group(1)).read_bytes()).decode()
+        return '<img src="data:image/svg+xml;base64,' + data + '"'
+
+    html = re.sub(r'<img src="((?:\.\./)?assets/[^"]+\.svg)"', img, html)
     html = html.replace("<!DOCTYPE html>", "<!DOCTYPE html>\n<!-- Built from src/ by build.py. Edit the files in src/, then run: python3 build.py -->", 1)
 
     out = ROOT / page

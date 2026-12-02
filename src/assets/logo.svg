@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Vine School of Music logo">
+<circle cx="100" cy="100" r="98" fill="#ffffff"/>
+<path d="M170.4,50.7 A86,86 0 1 0 59.6,175.9" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round"/>
+<path id="t" d="M32.7,80.7 A70,70 0 0 1 152.0,53.2" fill="none"/>
+<text font-family="Georgia, 'Times New Roman', serif" font-size="13.5" font-weight="700" fill="#111111" letter-spacing="0.3"><textPath href="#t" startOffset="50%" text-anchor="middle">Vine School of Music</textPath></text>
+<path d="M61,112 C60,131 88,135 104,116 C117,100 127,80 150,73 C166,68 172,82 158,85 C140,89 120,76 102,80 C82,84 76,104 90,109 C101,113 109,103 103,95" fill="none" stroke="#111111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="62" cy="106" r="8" fill="#111111"/>
+<path d="M103,95 C121,96 127,110 121,124 C116,136 113,149 123,151 C134,153 140,138 149,127 C154,134 151,142 158,141 C165,139 169,131 174,125 C173,142 162,157 147,153 C138,164 115,167 105,157 C95,146 108,129 107,116 C106,107 101,101 103,95 Z" fill="#e3262b"/>
+<ellipse cx="172" cy="104" rx="8" ry="6" fill="#e3262b" transform="rotate(-12 172 104)"/>
+</svg>

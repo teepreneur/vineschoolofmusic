@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Vine Kids School of Music logo">
+<circle cx="100" cy="100" r="98" fill="#ffffff"/>
+<path d="M170.4,50.7 A86,86 0 0 0 135.7,21.7" fill="none" stroke="#ee5a6c" stroke-width="7" stroke-linecap="round"/>
+<path d="M130.1,19.4 A86,86 0 0 0 85.1,15.3" fill="none" stroke="#ff9a3d" stroke-width="7" stroke-linecap="round"/>
+<path d="M79.2,16.6 A86,86 0 0 0 39.7,38.7" fill="none" stroke="#ffc83a" stroke-width="7" stroke-linecap="round"/>
+<path d="M35.6,43.0 A86,86 0 0 0 15.6,83.6" fill="none" stroke="#36a457" stroke-width="7" stroke-linecap="round"/>
+<path d="M14.6,89.5 A86,86 0 0 0 21.1,134.3" fill="none" stroke="#3fa9e0" stroke-width="7" stroke-linecap="round"/>
+<path d="M23.7,139.7 A86,86 0 0 0 59.6,175.9" fill="none" stroke="#7a3db0" stroke-width="7" stroke-linecap="round"/>
+<path id="t" d="M32.7,80.7 A70,70 0 0 1 152.0,53.2" fill="none"/>
+<text font-family="Georgia, 'Times New Roman', serif" font-size="12.5" font-weight="700" fill="#3b1a5c" letter-spacing="0.3"><textPath href="#t" startOffset="50%" text-anchor="middle">Vine Kids School of Music</textPath></text>
+<path d="M61,112 C60,131 88,135 104,116 C117,100 127,80 150,73 C166,68 172,82 158,85 C140,89 120,76 102,80 C82,84 76,104 90,109 C101,113 109,103 103,95" fill="none" stroke="#3b1a5c" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="62" cy="106" r="8" fill="#3fa9e0"/>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee5a6c"/><stop offset="0.55" stop-color="#ff9a3d"/><stop offset="1" stop-color="#ffc83a"/></linearGradient></defs>
+<path d="M103,95 C121,96 127,110 121,124 C116,136 113,149 123,151 C134,153 140,138 149,127 C154,134 151,142 158,141 C165,139 169,131 174,125 C173,142 162,157 147,153 C138,164 115,167 105,157 C95,146 108,129 107,116 C106,107 101,101 103,95 Z" fill="url(#g)"/>
+<ellipse cx="172" cy="104" rx="8" ry="6" fill="#36a457" transform="rotate(-12 172 104)"/>
+<circle cx="42" cy="150" r="5" fill="#ffc83a"/><circle cx="150" cy="176" r="4" fill="#7a3db0"/><circle cx="178" cy="150" r="3.5" fill="#3fa9e0"/>
+</svg>

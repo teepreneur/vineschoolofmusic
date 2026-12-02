@@ -65,7 +65,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; flex-wrap: wrap; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1; }
-.brand svg { width: 34px; height: 34px; flex: none; }
+.brand img { width: 44px; height: 44px; flex: none; border-radius: 50%; }
 .brand small { display: block; font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-top: 4px; }
 .nav { display: flex; align-items: center; gap: clamp(12px, 2.2vw, 28px); }
 .nav a { text-decoration: none; font-weight: 600; font-size: 0.98rem; padding: 8px 2px; }
