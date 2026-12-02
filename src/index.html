@@ -53,32 +53,50 @@
             <li>Beginners welcome</li>
           </ul>
         </div>
-        <svg class="hero-art" viewBox="0 0 480 360" role="img" aria-label="A music staff that curls like a vine, with leaves in place of notes">
-          <g fill="none" stroke="#2f6b54" stroke-width="3" stroke-linecap="round">
-            <path d="M0 110C120 50 240 190 480 90"/>
-            <path d="M0 140C120 80 240 220 480 120"/>
-            <path d="M0 170C120 110 240 250 480 150"/>
-            <path d="M0 200C120 140 240 280 480 180"/>
-            <path d="M0 230C120 170 240 310 480 210"/>
-          </g>
-          <g stroke-width="4" stroke-linecap="round">
-            <path d="M88 152V72" stroke="#ffc83a"/>
-            <path d="M54 176c0-18 12-28 34-28 0 18-12 28-34 28z" fill="#36a457"/>
-            <path d="M190 196V112" stroke="#ffc83a"/>
-            <path d="M156 220c0-18 12-28 34-28 0 18-12 28-34 28z" fill="#ffc83a"/>
-            <path d="M190 112c16 2 26 12 28 26" stroke="#ffc83a" fill="none"/>
-            <path d="M292 232v-88" stroke="#ffc83a"/>
-            <path d="M258 256c0-18 12-28 34-28 0 18-12 28-34 28z" fill="#36a457"/>
-            <path d="M384 172V84" stroke="#ffc83a"/>
-            <path d="M350 196c0-18 12-28 34-28 0 18-12 28-34 28z" fill="#a66ad6"/>
-            <path d="M292 144l92-60" stroke="#ffc83a" stroke-width="9"/>
-          </g>
-          <g fill="#36a457" opacity="0.55">
-            <path d="M430 258c0-12 8-19 22-19 0 12-8 19-22 19z"/>
-            <path d="M20 298c0-12 8-19 22-19 0 12-8 19-22 19z"/>
-            <path d="M420 50c0-12 8-19 22-19 0 12-8 19-22 19z"/>
-          </g>
-        </svg>
+        <div class="hero-play">
+          <svg class="hero-art" viewBox="0 0 480 360" role="group" aria-label="A music staff that curls like a vine. Each leaf is a note you can play.">
+            <g fill="none" stroke="#2f6b54" stroke-width="3" stroke-linecap="round">
+              <path d="M0 110C120 50 240 190 480 90"/>
+              <path d="M0 140C120 80 240 220 480 120"/>
+              <path d="M0 170C120 110 240 250 480 150"/>
+              <path d="M0 200C120 140 240 280 480 180"/>
+              <path d="M0 230C120 170 240 310 480 210"/>
+            </g>
+            <g stroke-width="4" stroke-linecap="round">
+              <g class="note" data-note="392" tabindex="0" role="button" aria-label="Play the first note">
+                <rect x="44" y="62" width="64" height="124" fill="transparent" stroke="none"/>
+                <path d="M88 152V72" stroke="#ffc83a"/>
+                <path d="M54 176c0-18 12-28 34-28 0 18-12 28-34 28z" fill="#36a457"/>
+              </g>
+              <g class="note" data-note="329.63" tabindex="0" role="button" aria-label="Play the second note">
+                <rect x="146" y="102" width="76" height="128" fill="transparent" stroke="none"/>
+                <path d="M190 196V112" stroke="#ffc83a"/>
+                <path d="M156 220c0-18 12-28 34-28 0 18-12 28-34 28z" fill="#ffc83a"/>
+                <path d="M190 112c16 2 26 12 28 26" stroke="#ffc83a" fill="none"/>
+              </g>
+              <path d="M292 144l92-60" stroke="#ffc83a" stroke-width="9"/>
+              <g class="note" data-note="293.66" tabindex="0" role="button" aria-label="Play the third note">
+                <rect x="248" y="134" width="64" height="132" fill="transparent" stroke="none"/>
+                <path d="M292 232v-88" stroke="#ffc83a"/>
+                <path d="M258 256c0-18 12-28 34-28 0 18-12 28-34 28z" fill="#36a457"/>
+              </g>
+              <g class="note" data-note="493.88" tabindex="0" role="button" aria-label="Play the fourth note">
+                <rect x="340" y="74" width="64" height="132" fill="transparent" stroke="none"/>
+                <path d="M384 172V84" stroke="#ffc83a"/>
+                <path d="M350 196c0-18 12-28 34-28 0 18-12 28-34 28z" fill="#a66ad6"/>
+              </g>
+            </g>
+            <g fill="#36a457" opacity="0.55">
+              <path d="M430 258c0-12 8-19 22-19 0 12-8 19-22 19z"/>
+              <path d="M20 298c0-12 8-19 22-19 0 12-8 19-22 19z"/>
+              <path d="M420 50c0-12 8-19 22-19 0 12-8 19-22 19z"/>
+            </g>
+          </svg>
+          <div class="hero-play-row">
+            <button class="btn btn-ghost" type="button" data-staff-play>Play the phrase</button>
+            <p>Tap a leaf to hear its note.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -94,32 +112,90 @@
             <h3>Piano and keyboard</h3>
             <p>Posture and hand shape, reading both clefs, chords and accompaniment, and pieces from classical to contemporary.</p>
             <span class="tag">Ages 7 and up</span>
+            <a class="try-link" href="#try" data-try="keys">Try it now</a>
           </article>
           <article class="programme">
             <h3>Guitar</h3>
             <p>Acoustic, electric and bass. Chords, strumming, fingerstyle, riffs and playing along with a band.</p>
             <span class="tag">Ages 7 and up</span>
+            <a class="try-link" href="#try" data-try="guitar">Try it now</a>
           </article>
           <article class="programme">
             <h3>Saxophone</h3>
             <p>Breath, embouchure and tone from the first lesson, moving on to melodies, improvising and playing in a band.</p>
             <span class="tag">Ages 7 and up</span>
+            <a class="try-link" href="#try" data-try="sax">Try it now</a>
           </article>
           <article class="programme">
             <h3>Drums and percussion</h3>
             <p>Grip, rudiments, time-keeping and grooves across styles, on kit and hand percussion.</p>
             <span class="tag">Ages 7 and up</span>
+            <a class="try-link" href="#try" data-try="drums">Try it now</a>
           </article>
           <article class="programme">
             <h3>Voice</h3>
             <p>Breathing, pitch, diction and performance, for solo singers and for those who lead or sing in a choir.</p>
             <span class="tag">Ages 7 and up</span>
+            <a class="try-link" href="#try" data-try="voice">Try it now</a>
           </article>
           <article class="programme">
             <h3>Theory and musicianship</h3>
             <p>Reading and writing music, ear training and harmony. Taken alone or alongside an instrument.</p>
             <span class="tag">All levels</span>
+            <a class="try-link" href="#ear">Test your ear</a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section try" id="try">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Try it</p>
+          <h2>Play something right now.</h2>
+          <p class="lede">Pick an instrument and play it with your finger, mouse or computer keyboard. No experience needed, which is also true of our lessons.</p>
+        </div>
+        <div class="try-panel" data-try-panel>
+          <div class="tabs" role="group" aria-label="Choose an instrument">
+            <button type="button" data-voice="keys" aria-pressed="true">Keyboard</button>
+            <button type="button" data-voice="guitar" aria-pressed="false">Guitar</button>
+            <button type="button" data-voice="sax" aria-pressed="false">Saxophone</button>
+            <button type="button" data-voice="voice" aria-pressed="false">Voice</button>
+            <button type="button" data-voice="drums" aria-pressed="false">Drums</button>
+          </div>
+          <div class="scope">
+            <canvas data-stage aria-hidden="true"></canvas>
+            <p>The green line is the real sound wave of what you play. Switch instruments and watch its shape change: that shape is why a saxophone and a guitar sound different on the same note.</p>
+          </div>
+          <div class="piano" data-piano role="group" aria-label="One octave of keys, C to C"></div>
+          <div class="pads" data-pads hidden role="group" aria-label="Drum pads">
+            <button type="button" data-drum="kick" data-key="a">Kick<kbd>A</kbd></button>
+            <button type="button" data-drum="snare" data-key="s">Snare<kbd>S</kbd></button>
+            <button type="button" data-drum="hat" data-key="d">Hi-hat<kbd>D</kbd></button>
+            <button type="button" data-drum="tom" data-key="f">Tom<kbd>F</kbd></button>
+          </div>
+          <div class="try-foot">
+            <button class="btn btn-ghost" type="button" data-demo>Play a phrase</button>
+            <p class="try-help" data-try-help>On a computer, the letters on each key play it.</p>
+            <a class="btn btn-primary" href="#enquire" data-book>Book a keyboard trial</a>
+          </div>
+        </div>
+
+        <div class="ear" id="ear" data-ear>
+          <div class="stack">
+            <p class="eyebrow">Ear test</p>
+            <h3>Which note is higher?</h3>
+            <p>Five rounds. The notes get closer each time. Ear training like this is part of every programme.</p>
+          </div>
+          <div class="ear-game">
+            <div class="btn-row">
+              <button class="btn btn-primary" type="button" data-ear-play>Play the two notes</button>
+              <button class="btn btn-ghost" type="button" data-ear-answer="1" disabled>The first</button>
+              <button class="btn btn-ghost" type="button" data-ear-answer="2" disabled>The second</button>
+            </div>
+            <ol class="ear-dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+            <p class="ear-status" role="status">Round 1 of 5. Press play to listen.</p>
+          </div>
         </div>
       </div>
     </section>

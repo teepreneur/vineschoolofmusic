@@ -38,6 +38,7 @@
 
   <main id="main">
     <section class="hero" id="top">
+      <canvas class="hero-fx" data-stage aria-hidden="true"></canvas>
       <div class="wrap">
         <div class="stack">
           <p class="eyebrow">Music classes for ages 2 to 6 · Kumasi</p>
@@ -52,19 +53,21 @@
         <div class="xylo-card">
           <h2>Tap the bars!</h2>
           <div class="xylo" data-xylophone role="group" aria-label="Xylophone with eight notes">
-            <button type="button" data-freq="523.25" style="--h:100%;--c:#ee5a6c" aria-label="Play note C">C</button>
-            <button type="button" data-freq="587.33" style="--h:93%;--c:#ff9a3d" aria-label="Play note D">D</button>
-            <button type="button" data-freq="659.25" style="--h:86%;--c:#ffc83a" aria-label="Play note E">E</button>
-            <button type="button" data-freq="698.46" style="--h:79%;--c:#7bd36b" aria-label="Play note F">F</button>
-            <button type="button" data-freq="783.99" style="--h:72%;--c:#36a457" aria-label="Play note G">G</button>
-            <button type="button" data-freq="880.00" style="--h:65%;--c:#8fd2f2" aria-label="Play note A">A</button>
-            <button type="button" data-freq="987.77" style="--h:58%;--c:#a98ae8" aria-label="Play note B">B</button>
-            <button type="button" data-freq="1046.50" style="--h:51%;--c:#f29ad0" aria-label="Play high note C">C</button>
+            <button type="button" data-key="a" data-freq="523.25" style="--h:100%;--c:#ee5a6c" aria-label="Play note C">C</button>
+            <button type="button" data-key="s" data-freq="587.33" style="--h:93%;--c:#ff9a3d" aria-label="Play note D">D</button>
+            <button type="button" data-key="d" data-freq="659.25" style="--h:86%;--c:#ffc83a" aria-label="Play note E">E</button>
+            <button type="button" data-key="f" data-freq="698.46" style="--h:79%;--c:#7bd36b" aria-label="Play note F">F</button>
+            <button type="button" data-key="g" data-freq="783.99" style="--h:72%;--c:#36a457" aria-label="Play note G">G</button>
+            <button type="button" data-key="h" data-freq="880.00" style="--h:65%;--c:#8fd2f2" aria-label="Play note A">A</button>
+            <button type="button" data-key="j" data-freq="987.77" style="--h:58%;--c:#a98ae8" aria-label="Play note B">B</button>
+            <button type="button" data-key="k" data-freq="1046.50" style="--h:51%;--c:#f29ad0" aria-label="Play high note C">C</button>
           </div>
           <div class="btn-row" style="align-items:center">
-            <button class="btn btn-grape" type="button" data-tune>Play up and down</button>
-            <p class="xylo-help">Long bars sound low, short bars sound high. On a keyboard, press A S D F G H J K.</p>
+            <button class="btn btn-grape" type="button" data-copy>Copy me game</button>
+            <button class="btn btn-white" type="button" data-tune>Play up and down</button>
           </div>
+          <p class="xylo-status" role="status" data-copy-status>Long bars sound low. Short bars sound high.</p>
+          <p class="xylo-help">On a keyboard, press A S D F G H J K.</p>
         </div>
       </div>
       <svg class="hero-wave" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48V24c100-32 200-32 300 0s200 32 300 0 200-32 300 0 200 32 300 0v24z" fill="#fffaf0"/></svg>
@@ -120,14 +123,14 @@
         <div class="section-head">
           <p class="eyebrow">A class, start to finish</p>
           <h2>Every class follows the same five beats.</h2>
-          <p class="lede" style="color:#e6d8f3">Young children relax when they know what comes next, so the shape of the class stays the same while the songs and games change.</p>
+          <p class="lede" style="color:#e6d8f3">Young children relax when they know what comes next, so the shape of the class stays the same while the songs and games change. Tap each one to hear how it sounds.</p>
         </div>
         <ol class="flow">
-          <li style="--c:#ffc83a"><h3>Hello song</h3><p>We sing each child's name and warm up voices and bodies.</p></li>
-          <li style="--c:#ee5a6c"><h3>Move to the beat</h3><p>Marching, tiptoeing and freezing when the music stops.</p></li>
-          <li style="--c:#8fd2f2"><h3>Instrument time</h3><p>Everyone plays: drums, shakers, bells, xylophones and keyboards.</p></li>
-          <li style="--c:#7bd36b"><h3>Listening corner</h3><p>A short piece of music and a question. Was it happy? Was it a violin?</p></li>
-          <li style="--c:#f29ad0"><h3>Goodbye song</h3><p>A calm finish and a song to take home and sing again.</p></li>
+          <li style="--c:#ffc83a"><h3>Hello song</h3><p>We sing each child's name and warm up voices and bodies.</p><button type="button" class="hear" data-jingle="hello">Hear it</button></li>
+          <li style="--c:#ee5a6c"><h3>Move to the beat</h3><p>Marching, tiptoeing and freezing when the music stops.</p><button type="button" class="hear" data-jingle="march">Hear it</button></li>
+          <li style="--c:#8fd2f2"><h3>Instrument time</h3><p>Everyone plays: drums, shakers, bells, xylophones and keyboards.</p><button type="button" class="hear" data-jingle="band">Hear it</button></li>
+          <li style="--c:#7bd36b"><h3>Listening corner</h3><p>A short piece of music and a question. Was it happy? Was it fast or slow?</p><button type="button" class="hear" data-jingle="listen">Hear it</button></li>
+          <li style="--c:#f29ad0"><h3>Goodbye song</h3><p>A calm finish and a song to take home and sing again.</p><button type="button" class="hear" data-jingle="goodbye">Hear it</button></li>
         </ol>
       </div>
     </section>
@@ -145,6 +148,20 @@
           <article style="--c:#8fd2f2"><h3>Instrument skills</h3><p>Holding beaters, striking gently and using fingers one at a time.</p></article>
           <article style="--c:#a98ae8"><h3>First notation</h3><p>Pictures and symbols that turn into real rhythms and notes.</p></article>
           <article style="--c:#f29ad0"><h3>Confidence</h3><p>Taking turns, performing for friends and enjoying being heard.</p></article>
+        </div>
+
+        <div class="hl" data-highlow>
+          <div class="stack">
+            <p class="eyebrow">A game from class</p>
+            <h3>High or low?</h3>
+            <p>Listen to the sound, then choose. Reach up for high sounds and crouch down for low ones, just as we do in class.</p>
+            <div class="btn-row"><button class="btn btn-grape" type="button" data-hl-play>Play a sound</button></div>
+            <p class="hl-status" role="status">Press play to start.</p>
+          </div>
+          <div class="hl-choices">
+            <button type="button" data-hl="high" disabled><span class="hl-shape high" aria-hidden="true"></span>High<small>like a little bird</small></button>
+            <button type="button" data-hl="low" disabled><span class="hl-shape low" aria-hidden="true"></span>Low<small>like a big elephant</small></button>
+          </div>
         </div>
       </div>
     </section>
