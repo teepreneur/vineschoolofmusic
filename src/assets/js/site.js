@@ -237,7 +237,7 @@
     function drawWave(r) {
       var mid = r.height / 2, i;
       g.lineWidth = 1;
-      g.strokeStyle = "#23493b";
+      g.strokeStyle = "#6b1c2d";
       for (i = -2; i <= 2; i++) {
         g.beginPath();
         g.moveTo(0, mid + i * r.height * 0.16);
@@ -284,7 +284,7 @@
         g.arc(0, 0, p.s, 0, Math.PI * 2);
         g.fill();
         g.lineWidth = 3;
-        g.strokeStyle = "#532678";
+        g.strokeStyle = "#8f0f24";
         g.stroke();
         g.fillStyle = "rgba(255,255,255,0.75)";
         g.beginPath();

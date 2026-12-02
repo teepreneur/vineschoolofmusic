@@ -9,7 +9,7 @@
 <path id="t" d="M32.7,80.7 A70,70 0 0 1 152.0,53.2" fill="none"/>
 <text font-family="Georgia, 'Times New Roman', serif" font-size="12.5" font-weight="700" fill="#3b1a5c" letter-spacing="0.3"><textPath href="#t" startOffset="50%" text-anchor="middle">Vine Kids School of Music</textPath></text>
 <g transform="translate(88 96) rotate(68) scale(0.78) translate(-32 -104)"><path d="M30,110 C20,108 18,90 34,86 C50,84 56,108 44,120 C34,130 10,126 8,104 C6,82 30,66 38,48 C46,30 44,10 37,8 C30,6 24,22 27,40 L37,138 C39,152 26,156 20,148" fill="none" stroke="#3b1a5c" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="145" r="8" fill="#3fa9e0"/></g>
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee5a6c"/><stop offset="0.55" stop-color="#ff9a3d"/><stop offset="1" stop-color="#ffc83a"/></linearGradient></defs>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8102e"/><stop offset="0.55" stop-color="#ff9a3d"/><stop offset="1" stop-color="#ffc83a"/></linearGradient></defs>
 <path d="M103,95 C121,96 127,110 121,124 C116,136 113,149 123,151 C134,153 140,138 149,127 C154,134 151,142 158,141 C165,139 169,131 174,125 C173,142 162,157 147,153 C138,164 115,167 105,157 C95,146 108,129 107,116 C106,107 101,101 103,95 Z" fill="url(#g)"/>
 <ellipse cx="172" cy="104" rx="8" ry="6" fill="#36a457" transform="rotate(-12 172 104)"/>
 <circle cx="42" cy="150" r="5" fill="#ffc83a"/><circle cx="150" cy="176" r="4" fill="#7a3db0"/><circle cx="178" cy="150" r="3.5" fill="#3fa9e0"/>
