@@ -1,11 +1,9 @@
 /* Vine design system: shared by Vine School of Music and Vine Kids.
-   Wine red is the lead brand colour on both sites; leaf green and sun yellow support it.
    Layout idea: a music staff that grows like a vine; leaves stand in for noteheads. */
 :root {
   color-scheme: light;
-  --wine-900: #3b0a15;
+  --wine-500: #c8102e; /* the logo's red: used sparingly, for booking actions and small labels */
   --wine-700: #8f0f24;
-  --wine-500: #c8102e;
   --vine-900: #0b2c22;
   --vine-700: #14553f;
   --leaf-500: #36a457;
@@ -61,7 +59,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .section { padding-block: clamp(56px, 9vw, 112px); }
 .stack { display: flex; flex-direction: column; gap: 18px; }
 .lede { font-size: var(--step-1); line-height: 1.45; color: var(--ink-soft); }
-.eyebrow { font-size: var(--step--1); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.eyebrow { color: var(--wine-500); font-size: var(--step--1); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--card); padding: 10px 14px; border-radius: 10px; z-index: 50; }
 .skip:focus { left: 8px; }
 
@@ -85,8 +83,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 24px; border-radius: 999px; border: 2px solid transparent; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--sun-400); color: var(--wine-900); box-shadow: 0 4px 0 color-mix(in srgb, var(--sun-400) 60%, #7a5200); }
-.btn-dark { background: var(--wine-500); color: #fff; box-shadow: 0 4px 0 var(--wine-700); }
+.btn-primary { background: var(--sun-400); color: var(--vine-900); box-shadow: 0 4px 0 color-mix(in srgb, var(--sun-400) 60%, #7a5200); }
+.btn-dark { background: var(--vine-900); color: #fff; }
+.btn-wine { background: var(--wine-500); color: #fff; box-shadow: 0 4px 0 var(--wine-700); }
 .btn-ghost { border-color: currentColor; background: transparent; color: inherit; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
@@ -96,7 +95,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label { font-weight: 700; font-size: 0.95rem; }
 .field input, .field select, .field textarea { font: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--wine-500); outline: none; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--grape-500); outline: none; }
 .field textarea { min-height: 110px; resize: vertical; }
 .form-note { font-size: var(--step--1); color: var(--ink-soft); }
 .form-status { font-weight: 700; }
@@ -108,12 +107,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 .contact-list a { text-underline-offset: 4px; }
 
 /* Footer */
-.site-footer { background: var(--wine-900); color: #f3dfe0; padding-block: 48px 32px; }
+.site-footer { background: var(--vine-900); color: #dcebdc; padding-block: 48px 32px; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; }
-.site-footer .brand small { color: #d9aeb5; }
+.site-footer .brand small { color: #a9c6b3; }
 .site-footer a { text-underline-offset: 4px; }
 .footer-links { display: flex; flex-direction: column; gap: 8px; }
-.footer-base { width: 100%; border-top: 1px solid #6b1c2d; padding-top: 20px; font-size: var(--step--1); color: #d9aeb5; }
+.footer-base { width: 100%; border-top: 1px solid #23493b; padding-top: 20px; font-size: var(--step--1); color: #a9c6b3; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

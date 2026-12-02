@@ -15,13 +15,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
   <style>
 /* Vine design system: shared by Vine School of Music and Vine Kids.
-   Wine red is the lead brand colour on both sites; leaf green and sun yellow support it.
    Layout idea: a music staff that grows like a vine; leaves stand in for noteheads. */
 :root {
   color-scheme: light;
-  --wine-900: #3b0a15;
+  --wine-500: #c8102e; /* the logo's red: used sparingly, for booking actions and small labels */
   --wine-700: #8f0f24;
-  --wine-500: #c8102e;
   --vine-900: #0b2c22;
   --vine-700: #14553f;
   --leaf-500: #36a457;
@@ -77,7 +75,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .section { padding-block: clamp(56px, 9vw, 112px); }
 .stack { display: flex; flex-direction: column; gap: 18px; }
 .lede { font-size: var(--step-1); line-height: 1.45; color: var(--ink-soft); }
-.eyebrow { font-size: var(--step--1); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.eyebrow { color: var(--wine-500); font-size: var(--step--1); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--card); padding: 10px 14px; border-radius: 10px; z-index: 50; }
 .skip:focus { left: 8px; }
 
@@ -101,8 +99,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 24px; border-radius: 999px; border: 2px solid transparent; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--sun-400); color: var(--wine-900); box-shadow: 0 4px 0 color-mix(in srgb, var(--sun-400) 60%, #7a5200); }
-.btn-dark { background: var(--wine-500); color: #fff; box-shadow: 0 4px 0 var(--wine-700); }
+.btn-primary { background: var(--sun-400); color: var(--vine-900); box-shadow: 0 4px 0 color-mix(in srgb, var(--sun-400) 60%, #7a5200); }
+.btn-dark { background: var(--vine-900); color: #fff; }
+.btn-wine { background: var(--wine-500); color: #fff; box-shadow: 0 4px 0 var(--wine-700); }
 .btn-ghost { border-color: currentColor; background: transparent; color: inherit; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
@@ -112,7 +111,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label { font-weight: 700; font-size: 0.95rem; }
 .field input, .field select, .field textarea { font: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--wine-500); outline: none; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--grape-500); outline: none; }
 .field textarea { min-height: 110px; resize: vertical; }
 .form-note { font-size: var(--step--1); color: var(--ink-soft); }
 .form-status { font-weight: 700; }
@@ -124,12 +123,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 .contact-list a { text-underline-offset: 4px; }
 
 /* Footer */
-.site-footer { background: var(--wine-900); color: #f3dfe0; padding-block: 48px 32px; }
+.site-footer { background: var(--vine-900); color: #dcebdc; padding-block: 48px 32px; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; }
-.site-footer .brand small { color: #d9aeb5; }
+.site-footer .brand small { color: #a9c6b3; }
 .site-footer a { text-underline-offset: 4px; }
 .footer-links { display: flex; flex-direction: column; gap: 8px; }
-.footer-base { width: 100%; border-top: 1px solid #6b1c2d; padding-top: 20px; font-size: var(--step--1); color: #d9aeb5; }
+.footer-base { width: 100%; border-top: 1px solid #23493b; padding-top: 20px; font-size: var(--step--1); color: #a9c6b3; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -139,7 +138,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 [id] { scroll-margin-top: 84px; }
 </style>
   <style>
-/* Vine Kids: wine red leads, as on the main site, with the full bright palette around it. */
+/* Vine Kids: the same vine palette turned up bright, with a rounder voice. */
 :root {
   --font-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
   --paper: #fffaf0;
@@ -148,47 +147,48 @@ ul { margin: 0; padding: 0; list-style: none; }
 h1, h2, h3 { letter-spacing: -0.01em; }
 h1, h2 { font-weight: 600; }
 h3 { font-weight: 600; }
-.brand small { color: var(--wine-700); }
-.eyebrow { color: var(--wine-700); }
+.brand small { color: var(--grape-700); }
+.eyebrow { color: var(--wine-500); }
+.hero .eyebrow { color: var(--wine-700); }
 
 /* Hero with the playable xylophone */
-.hero { background: var(--sun-400); color: var(--wine-700); position: relative; overflow: hidden; }
+.hero { background: var(--sun-400); color: var(--grape-700); position: relative; overflow: hidden; }
 .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 56px); align-items: center; padding-block: clamp(40px, 7vw, 88px) clamp(72px, 10vw, 120px); position: relative; }
-.hero h1 { color: var(--wine-700); }
-.hero h1 span { color: #fff; text-shadow: 0 4px 0 var(--wine-700); -webkit-text-stroke: 2px var(--wine-700); paint-order: stroke fill; }
-.hero .lede { color: #4a0d18; }
+.hero h1 { color: var(--grape-700); }
+.hero h1 span { color: #fff; text-shadow: 0 4px 0 var(--grape-700); -webkit-text-stroke: 2px var(--grape-700); paint-order: stroke fill; }
+.hero .lede { color: #3d1b5a; }
 .hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 48px; }
 @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
 
-.xylo-card { background: #fff; border: 4px solid var(--wine-700); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 28px); box-shadow: 0 10px 0 var(--wine-700); display: flex; flex-direction: column; gap: 16px; }
+.xylo-card { background: #fff; border: 4px solid var(--grape-700); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 28px); box-shadow: 0 10px 0 var(--grape-700); display: flex; flex-direction: column; gap: 16px; }
 .xylo-card h2 { font-size: var(--step-2); }
 .xylo { display: flex; align-items: flex-end; justify-content: center; gap: clamp(4px, 1.2vw, 10px); height: 240px; touch-action: manipulation; }
-.xylo button { flex: 1; max-width: 52px; height: var(--h); border: 3px solid var(--wine-700); border-radius: 14px; background: var(--c); color: var(--wine-700); font: 600 1.1rem var(--font-display); cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 10px; position: relative; box-shadow: 0 5px 0 var(--wine-700); user-select: none; }
-.xylo button::before { content: ""; position: absolute; top: 12px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--wine-700); opacity: 0.6; }
+.xylo button { flex: 1; max-width: 52px; height: var(--h); border: 3px solid var(--grape-700); border-radius: 14px; background: var(--c); color: var(--grape-700); font: 600 1.1rem var(--font-display); cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 10px; position: relative; box-shadow: 0 5px 0 var(--grape-700); user-select: none; }
+.xylo button::before { content: ""; position: absolute; top: 12px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--grape-700); opacity: 0.6; }
 .xylo button.hit { animation: hit 0.35s ease; }
-@keyframes hit { 0% { transform: translateY(5px) scale(0.96); box-shadow: 0 0 0 var(--wine-700); } 100% { transform: none; } }
+@keyframes hit { 0% { transform: translateY(5px) scale(0.96); box-shadow: 0 0 0 var(--grape-700); } 100% { transform: none; } }
 .xylo-help { font-size: var(--step--1); color: var(--ink-soft); }
-.btn-grape { background: var(--wine-500); color: #fff; box-shadow: 0 4px 0 #5a0916; }
-.btn-white { background: #fff; color: var(--wine-700); border-color: var(--wine-700); }
+.btn-grape { background: var(--grape-700); color: #fff; box-shadow: 0 4px 0 #2f1247; }
+.btn-white { background: #fff; color: var(--grape-700); border-color: var(--grape-700); }
 
 .section-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: clamp(28px, 5vw, 48px); }
 
 /* Groups */
 .groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.group { border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; gap: 12px; border: 3px solid var(--wine-700); background: var(--tint); }
-.group .ages { font-family: var(--font-display); font-weight: 600; font-size: var(--step-3); line-height: 1; color: var(--wine-700); }
+.group { border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; gap: 12px; border: 3px solid var(--grape-700); background: var(--tint); }
+.group .ages { font-family: var(--font-display); font-weight: 600; font-size: var(--step-3); line-height: 1; color: var(--grape-700); }
 .group ul { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
 .group li { padding-left: 26px; position: relative; font-size: 1rem; }
-.group li::before { content: ""; position: absolute; left: 0; top: 0.4em; width: 14px; height: 14px; background: var(--wine-700); border-radius: 0 100% 0 100%; }
-.group .note { font-size: var(--step--1); font-weight: 700; color: var(--wine-700); margin-top: auto; padding-top: 8px; }
+.group li::before { content: ""; position: absolute; left: 0; top: 0.4em; width: 14px; height: 14px; background: var(--grape-700); border-radius: 0 100% 0 100%; }
+.group .note { font-size: var(--step--1); font-weight: 700; color: var(--grape-700); margin-top: auto; padding-top: 8px; }
 @media (max-width: 860px) { .groups { grid-template-columns: 1fr; } }
 
 /* A class from start to finish */
-.class-flow { background: var(--wine-700); color: #fff; }
+.class-flow { background: var(--grape-700); color: #fff; }
 .class-flow .eyebrow { color: var(--sun-400); }
 .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; counter-reset: beat; }
 .flow li { counter-increment: beat; background: #fff; color: var(--ink); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 8px; border-top: 10px solid var(--c); }
-.flow li::before { content: counter(beat); font: 600 1.1rem var(--font-display); width: 36px; height: 36px; border-radius: 50%; background: var(--c); color: var(--wine-700); display: grid; place-items: center; }
+.flow li::before { content: counter(beat); font: 600 1.1rem var(--font-display); width: 36px; height: 36px; border-radius: 50%; background: var(--c); color: var(--grape-700); display: grid; place-items: center; }
 .flow p { font-size: 0.98rem; color: var(--ink-soft); }
 @media (max-width: 980px) { .flow { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .flow { grid-template-columns: 1fr; } }
@@ -211,38 +211,38 @@ h3 { font-weight: 600; }
 
 /* Book */
 .book .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
-.book .form { border: 3px solid var(--wine-700); box-shadow: 0 8px 0 var(--wine-700); }
+.book .form { border: 3px solid var(--grape-700); box-shadow: 0 8px 0 var(--grape-700); }
 @media (max-width: 860px) { .book .wrap { grid-template-columns: 1fr; } }
 
-.site-footer { background: var(--wine-700); color: #f6dadd; }
-.site-footer .brand small, .footer-base { color: #e6b6bd; }
-.footer-base { border-top-color: #a8404f; }
+.site-footer { background: var(--grape-700); color: #eadcf6; }
+.site-footer .brand small, .footer-base { color: #cdb5e3; }
+.footer-base { border-top-color: #6c3a94; }
 
 /* Copy me game */
-.xylo-status { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--wine-700); min-height: 1.6em; }
+.xylo-status { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--grape-700); min-height: 1.6em; }
 .xylo button.glow { filter: brightness(1.15); outline: 5px solid #fff; outline-offset: -8px; }
 
 /* Hear-it buttons on the five beats */
-.hear { margin-top: auto; align-self: flex-start; font: 600 0.95rem var(--font-display); color: var(--wine-700); background: var(--c); border: 2px solid var(--wine-700); border-radius: 999px; padding: 6px 14px 6px 30px; cursor: pointer; position: relative; box-shadow: 0 3px 0 var(--wine-700); }
-.hear::before { content: ""; position: absolute; left: 13px; top: 50%; margin-top: -6px; border-left: 10px solid var(--wine-700); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.hear { margin-top: auto; align-self: flex-start; font: 600 0.95rem var(--font-display); color: var(--grape-700); background: var(--c); border: 2px solid var(--grape-700); border-radius: 999px; padding: 6px 14px 6px 30px; cursor: pointer; position: relative; box-shadow: 0 3px 0 var(--grape-700); }
+.hear::before { content: ""; position: absolute; left: 13px; top: 50%; margin-top: -6px; border-left: 10px solid var(--grape-700); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
 .hear:active, .flow li.playing .hear { transform: translateY(3px); box-shadow: none; }
 .flow li.playing { animation: bop 0.5s ease infinite alternate; }
 @keyframes bop { to { transform: translateY(-6px); } }
 
 /* High or low game */
-.hl { margin-top: clamp(40px, 6vw, 72px); background: var(--sky-300); border: 3px solid var(--wine-700); border-radius: var(--radius-lg); padding: clamp(20px, 4vw, 40px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; }
-.hl h3 { font-size: var(--step-2); color: var(--wine-700); }
-.hl-status { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--wine-700); min-height: 1.6em; }
+.hl { margin-top: clamp(40px, 6vw, 72px); background: var(--sky-300); border: 3px solid var(--grape-700); border-radius: var(--radius-lg); padding: clamp(20px, 4vw, 40px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; }
+.hl h3 { font-size: var(--step-2); color: var(--grape-700); }
+.hl-status { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--grape-700); min-height: 1.6em; }
 .hl-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.hl-choices button { background: #fff; border: 3px solid var(--wine-700); border-radius: var(--radius-lg); box-shadow: 0 6px 0 var(--wine-700); padding: 16px 12px 20px; font: 600 1.5rem var(--font-display); color: var(--wine-700); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 220px; }
+.hl-choices button { background: #fff; border: 3px solid var(--grape-700); border-radius: var(--radius-lg); box-shadow: 0 6px 0 var(--grape-700); padding: 16px 12px 20px; font: 600 1.5rem var(--font-display); color: var(--grape-700); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 220px; }
 .hl-choices small { font: 600 0.9rem var(--font-body); color: var(--ink-soft); }
 .hl-choices button[disabled] { opacity: 0.55; cursor: default; }
 .hl-choices button.right { background: #dff3dc; animation: hit 0.35s ease; }
 .hl-choices button.wrong { background: #ffe9ec; }
 .hl-shape { flex: 1; width: 100%; position: relative; }
 .hl-shape::before { content: ""; position: absolute; left: 50%; border-radius: 50%; }
-.hl-shape.high::before { top: 4px; width: 34px; height: 34px; margin-left: -17px; background: var(--sun-400); border: 3px solid var(--wine-700); }
-.hl-shape.low::before { bottom: 6px; width: 84px; height: 84px; margin-left: -42px; background: var(--grape-500); border: 3px solid var(--wine-700); }
+.hl-shape.high::before { top: 4px; width: 34px; height: 34px; margin-left: -17px; background: var(--sun-400); border: 3px solid var(--grape-700); }
+.hl-shape.low::before { bottom: 6px; width: 84px; height: 84px; margin-left: -42px; background: var(--grape-500); border: 3px solid var(--grape-700); }
 @media (max-width: 760px) { .hl { grid-template-columns: 1fr; } .hl-choices button { height: 180px; } }
 
 /* Bubbles that rise from the xylophone */
@@ -265,7 +265,7 @@ h3 { font-weight: 600; }
         <a href="#learn">What they learn</a>
         <a href="#parents">For parents</a>
         <a href="../index.html">Ages 7+</a>
-        <a class="btn btn-grape" href="#book">Book a trial class</a>
+        <a class="btn btn-wine" href="#book">Book a trial class</a>
       </nav>
     </div>
   </header>
@@ -279,7 +279,7 @@ h3 { font-weight: 600; }
           <h1>Sing. Clap. Wiggle. <span>Play!</span></h1>
           <p class="lede">Little ones learn music the way they learn everything else, by joining in. Our classes are full of songs, movement and real instruments, with the first foundations of music tucked inside every game.</p>
           <div class="btn-row">
-            <a class="btn btn-grape" href="#book">Book a trial class</a>
+            <a class="btn btn-wine" href="#book">Book a trial class</a>
             <a class="btn btn-white" href="#groups">Find your child's class</a>
           </div>
         </div>
@@ -357,7 +357,7 @@ h3 { font-weight: 600; }
         <div class="section-head">
           <p class="eyebrow">A class, start to finish</p>
           <h2>Every class follows the same five beats.</h2>
-          <p class="lede" style="color:#f6dadd">Young children relax when they know what comes next, so the shape of the class stays the same while the songs and games change. Tap each one to hear how it sounds.</p>
+          <p class="lede" style="color:#e6d8f3">Young children relax when they know what comes next, so the shape of the class stays the same while the songs and games change. Tap each one to hear how it sounds.</p>
         </div>
         <ol class="flow">
           <li style="--c:#ffc83a"><h3>Hello song</h3><p>We sing each child's name and warm up voices and bodies.</p><button type="button" class="hear" data-jingle="hello">Hear it</button></li>
@@ -403,7 +403,7 @@ h3 { font-weight: 600; }
     <section class="section parents" id="parents">
       <div class="wrap">
         <div class="stack">
-          <p class="eyebrow" style="color:var(--vine-700)">For parents</p>
+          <p class="eyebrow">For parents</p>
           <h2>Good questions, short answers.</h2>
           <p>Vine Kids is the early years section of Vine School of Music, which has taught music for more than twelve years.</p>
         </div>
@@ -471,7 +471,7 @@ h3 { font-weight: 600; }
             <textarea id="k-message" name="message"></textarea>
           </div>
           <div class="full btn-row" style="align-items:center">
-            <button class="btn btn-grape" type="submit">Send enquiry</button>
+            <button class="btn btn-wine" type="submit">Send enquiry</button>
             <p class="form-status" role="status"></p>
           </div>
         </form>
@@ -483,7 +483,7 @@ h3 { font-weight: 600; }
     <div class="wrap">
       <a class="brand" href="#top">
         <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlZpbmUgS2lkcyBTY2hvb2wgb2YgTXVzaWMgbG9nbyI+CjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iOTgiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggZD0iTTE3MC40LDUwLjcgQTg2LDg2IDAgMCAwIDEzNS43LDIxLjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VlNWE2YyIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTEzMC4xLDE5LjQgQTg2LDg2IDAgMCAwIDg1LjEsMTUuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY5YTNkIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNNzkuMiwxNi42IEE4Niw4NiAwIDAgMCAzOS43LDM4LjciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYzgzYSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTM1LjYsNDMuMCBBODYsODYgMCAwIDAgMTUuNiw4My42IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNmE0NTciIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0xNC42LDg5LjUgQTg2LDg2IDAgMCAwIDIxLjEsMTM0LjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNmYTllMCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTIzLjcsMTM5LjcgQTg2LDg2IDAgMCAwIDU5LjYsMTc1LjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdhM2RiMCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggaWQ9InQiIGQ9Ik0zMi43LDgwLjcgQTcwLDcwIDAgMCAxIDE1Mi4wLDUzLjIiIGZpbGw9Im5vbmUiLz4KPHRleHQgZm9udC1mYW1pbHk9Ikdlb3JnaWEsICdUaW1lcyBOZXcgUm9tYW4nLCBzZXJpZiIgZm9udC1zaXplPSIxMi41IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjM2IxYTVjIiBsZXR0ZXItc3BhY2luZz0iMC4zIj48dGV4dFBhdGggaHJlZj0iI3QiIHN0YXJ0T2Zmc2V0PSI1MCUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlZpbmUgS2lkcyBTY2hvb2wgb2YgTXVzaWM8L3RleHRQYXRoPjwvdGV4dD4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODggOTYpIHJvdGF0ZSg2OCkgc2NhbGUoMC43OCkgdHJhbnNsYXRlKC0zMiAtMTA0KSI+PHBhdGggZD0iTTMwLDExMCBDMjAsMTA4IDE4LDkwIDM0LDg2IEM1MCw4NCA1NiwxMDggNDQsMTIwIEMzNCwxMzAgMTAsMTI2IDgsMTA0IEM2LDgyIDMwLDY2IDM4LDQ4IEM0NiwzMCA0NCwxMCAzNyw4IEMzMCw2IDI0LDIyIDI3LDQwIEwzNywxMzggQzM5LDE1MiAyNiwxNTYgMjAsMTQ4IiBmaWxsPSJub25lIiBzdHJva2U9IiMzYjFhNWMiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIyMiIgY3k9IjE0NSIgcj0iOCIgZmlsbD0iIzNmYTllMCIvPjwvZz4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYzgxMDJlIi8+PHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjZmY5YTNkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZjODNhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxwYXRoIGQ9Ik0xMDMsOTUgQzEyMSw5NiAxMjcsMTEwIDEyMSwxMjQgQzExNiwxMzYgMTEzLDE0OSAxMjMsMTUxIEMxMzQsMTUzIDE0MCwxMzggMTQ5LDEyNyBDMTU0LDEzNCAxNTEsMTQyIDE1OCwxNDEgQzE2NSwxMzkgMTY5LDEzMSAxNzQsMTI1IEMxNzMsMTQyIDE2MiwxNTcgMTQ3LDE1MyBDMTM4LDE2NCAxMTUsMTY3IDEwNSwxNTcgQzk1LDE0NiAxMDgsMTI5IDEwNywxMTYgQzEwNiwxMDcgMTAxLDEwMSAxMDMsOTUgWiIgZmlsbD0idXJsKCNnKSIvPgo8ZWxsaXBzZSBjeD0iMTcyIiBjeT0iMTA0IiByeD0iOCIgcnk9IjYiIGZpbGw9IiMzNmE0NTciIHRyYW5zZm9ybT0icm90YXRlKC0xMiAxNzIgMTA0KSIvPgo8Y2lyY2xlIGN4PSI0MiIgY3k9IjE1MCIgcj0iNSIgZmlsbD0iI2ZmYzgzYSIvPjxjaXJjbGUgY3g9IjE1MCIgY3k9IjE3NiIgcj0iNCIgZmlsbD0iIzdhM2RiMCIvPjxjaXJjbGUgY3g9IjE3OCIgY3k9IjE1MCIgcj0iMy41IiBmaWxsPSIjM2ZhOWUwIi8+Cjwvc3ZnPgo=" alt="" width="44" height="44">
-        <span>Vine Kids<small style="color:#e6b6bd">School of Music</small></span>
+        <span>Vine Kids<small style="color:#cdb5e3">School of Music</small></span>
       </a>
       <div class="footer-links">
         <a href="#groups">Classes</a>
@@ -750,7 +750,7 @@ window.VINE = {
     function drawWave(r) {
       var mid = r.height / 2, i;
       g.lineWidth = 1;
-      g.strokeStyle = "#6b1c2d";
+      g.strokeStyle = "#23493b";
       for (i = -2; i <= 2; i++) {
         g.beginPath();
         g.moveTo(0, mid + i * r.height * 0.16);
@@ -797,7 +797,7 @@ window.VINE = {
         g.arc(0, 0, p.s, 0, Math.PI * 2);
         g.fill();
         g.lineWidth = 3;
-        g.strokeStyle = "#8f0f24";
+        g.strokeStyle = "#532678";
         g.stroke();
         g.fillStyle = "rgba(255,255,255,0.75)";
         g.beginPath();
