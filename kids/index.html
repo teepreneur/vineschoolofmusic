@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Built from src/ by build.py. Edit the files in src/, then run: python3 build.py -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -8,12 +9,209 @@
   <meta property="og:title" content="Vine Kids School of Music">
   <meta property="og:description" content="Fun music classes for children aged 2 to 6.">
   <meta name="theme-color" content="#ffc83a">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiMwYjJjMjIiLz48cGF0aCBkPSJNMjMgOXYxNSIgc3Ryb2tlPSIjZmZjODNhIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMCAzMGMwLTcgNS0xMSAxMy0xMSAwIDctNSAxMS0xMyAxMXoiIGZpbGw9IiMzNmE0NTciLz48cGF0aCBkPSJNMjMgOWM1IDEgOCA0IDggOC00IDAtNy0yLTgtNXoiIGZpbGw9IiNmZmM4M2EiLz48L3N2Zz4K">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/kids.css">
+  <style>
+/* Vine design system: shared by Vine School of Music and Vine Kids.
+   Layout idea: a music staff that grows like a vine; leaves stand in for noteheads. */
+:root {
+  color-scheme: light;
+  --vine-900: #0b2c22;
+  --vine-700: #14553f;
+  --leaf-500: #36a457;
+  --leaf-200: #cdebc9;
+  --grape-700: #532678;
+  --grape-500: #7a3db0;
+  --sun-400: #ffc83a;
+  --berry-500: #ee5a6c;
+  --sky-300: #8fd2f2;
+  --paper: #f3f8ef;
+  --card: #ffffff;
+  --ink: #10231c;
+  --ink-soft: #47594f;
+  --line: #d5e2d2;
+
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.3rem;
+  --step-2: clamp(1.6rem, 1.2rem + 1.6vw, 2.2rem);
+  --step-3: clamp(2.1rem, 1.4rem + 3vw, 3.4rem);
+  --step-4: clamp(2.6rem, 1.5rem + 5vw, 4.75rem);
+
+  --radius: 18px;
+  --radius-lg: 32px;
+  --wrap: 1120px;
+  --gutter: clamp(18px, 4vw, 40px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+}
+img, svg { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+h1 { font-size: var(--step-4); font-weight: 700; }
+h2 { font-size: var(--step-3); font-weight: 700; }
+h3 { font-size: var(--step-1); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+p { margin: 0; max-width: 62ch; }
+a { color: inherit; }
+ul { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 3px solid var(--grape-500); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: clamp(56px, 9vw, 112px); }
+.stack { display: flex; flex-direction: column; gap: 18px; }
+.lede { font-size: var(--step-1); line-height: 1.45; color: var(--ink-soft); }
+.eyebrow { font-size: var(--step--1); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--card); padding: 10px 14px; border-radius: 10px; z-index: 50; }
+.skip:focus { left: 8px; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; line-height: 1; }
+.brand svg { width: 34px; height: 34px; flex: none; }
+.brand small { display: block; font-family: var(--font-body); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-top: 4px; }
+.nav { display: flex; align-items: center; gap: clamp(12px, 2.2vw, 28px); }
+.nav a { text-decoration: none; font-weight: 600; font-size: 0.98rem; padding: 8px 2px; }
+.nav a:not(.btn):hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.nav-toggle { display: none; background: none; border: 2px solid var(--ink); border-radius: 999px; padding: 8px 16px; font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
+@media (max-width: 820px) {
+  .nav-toggle { display: inline-block; }
+  .nav { display: none; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; padding-bottom: 16px; }
+  .nav.open { display: flex; }
+  .nav a { padding: 10px 0; font-size: 1.1rem; }
+}
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 24px; border-radius: 999px; border: 2px solid transparent; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--sun-400); color: var(--vine-900); box-shadow: 0 4px 0 color-mix(in srgb, var(--sun-400) 60%, #7a5200); }
+.btn-dark { background: var(--vine-900); color: #fff; }
+.btn-ghost { border-color: currentColor; background: transparent; color: inherit; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Forms */
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: var(--card); padding: clamp(20px, 4vw, 36px); border-radius: var(--radius-lg); border: 1px solid var(--line); }
+.form .full { grid-column: 1 / -1; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-weight: 700; font-size: 0.95rem; }
+.field input, .field select, .field textarea { font: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--grape-500); outline: none; }
+.field textarea { min-height: 110px; resize: vertical; }
+.form-note { font-size: var(--step--1); color: var(--ink-soft); }
+.form-status { font-weight: 700; }
+@media (max-width: 620px) { .form { grid-template-columns: 1fr; } }
+
+.contact-list { display: flex; flex-direction: column; gap: 10px; }
+.contact-list li { display: flex; gap: 10px; align-items: baseline; }
+.contact-list b { min-width: 5.5em; }
+.contact-list a { text-underline-offset: 4px; }
+
+/* Footer */
+.site-footer { background: var(--vine-900); color: #dcebdc; padding-block: 48px 32px; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; }
+.site-footer .brand small { color: #a9c6b3; }
+.site-footer a { text-underline-offset: 4px; }
+.footer-links { display: flex; flex-direction: column; gap: 8px; }
+.footer-base { width: 100%; border-top: 1px solid #23493b; padding-top: 20px; font-size: var(--step--1); color: #a9c6b3; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+  <style>
+/* Vine Kids: the same vine palette turned up bright, with a rounder voice. */
+:root {
+  --font-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --paper: #fffaf0;
+  --line: #eadfc8;
+}
+h1, h2, h3 { letter-spacing: -0.01em; }
+h1, h2 { font-weight: 600; }
+h3 { font-weight: 600; }
+.brand small { color: var(--grape-700); }
+.eyebrow { color: var(--grape-700); }
+
+/* Hero with the playable xylophone */
+.hero { background: var(--sun-400); color: var(--grape-700); position: relative; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 5vw, 56px); align-items: center; padding-block: clamp(40px, 7vw, 88px) clamp(72px, 10vw, 120px); position: relative; }
+.hero h1 { color: var(--grape-700); }
+.hero h1 span { color: #fff; text-shadow: 0 4px 0 var(--grape-700); -webkit-text-stroke: 2px var(--grape-700); paint-order: stroke fill; }
+.hero .lede { color: #3d1b5a; }
+.hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 48px; }
+@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } }
+
+.xylo-card { background: #fff; border: 4px solid var(--grape-700); border-radius: var(--radius-lg); padding: clamp(16px, 3vw, 28px); box-shadow: 0 10px 0 var(--grape-700); display: flex; flex-direction: column; gap: 16px; }
+.xylo-card h2 { font-size: var(--step-2); }
+.xylo { display: flex; align-items: flex-end; justify-content: center; gap: clamp(4px, 1.2vw, 10px); height: 240px; touch-action: manipulation; }
+.xylo button { flex: 1; max-width: 52px; height: var(--h); border: 3px solid var(--grape-700); border-radius: 14px; background: var(--c); color: var(--grape-700); font: 600 1.1rem var(--font-display); cursor: pointer; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 10px; position: relative; box-shadow: 0 5px 0 var(--grape-700); user-select: none; }
+.xylo button::before { content: ""; position: absolute; top: 12px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--grape-700); opacity: 0.6; }
+.xylo button.hit { animation: hit 0.35s ease; }
+@keyframes hit { 0% { transform: translateY(5px) scale(0.96); box-shadow: 0 0 0 var(--grape-700); } 100% { transform: none; } }
+.xylo-help { font-size: var(--step--1); color: var(--ink-soft); }
+.btn-grape { background: var(--grape-700); color: #fff; box-shadow: 0 4px 0 #2f1247; }
+.btn-white { background: #fff; color: var(--grape-700); border-color: var(--grape-700); }
+
+.section-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: clamp(28px, 5vw, 48px); }
+
+/* Groups */
+.groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.group { border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; gap: 12px; border: 3px solid var(--grape-700); background: var(--tint); }
+.group .ages { font-family: var(--font-display); font-weight: 600; font-size: var(--step-3); line-height: 1; color: var(--grape-700); }
+.group ul { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.group li { padding-left: 26px; position: relative; font-size: 1rem; }
+.group li::before { content: ""; position: absolute; left: 0; top: 0.4em; width: 14px; height: 14px; background: var(--grape-700); border-radius: 0 100% 0 100%; }
+.group .note { font-size: var(--step--1); font-weight: 700; color: var(--grape-700); margin-top: auto; padding-top: 8px; }
+@media (max-width: 860px) { .groups { grid-template-columns: 1fr; } }
+
+/* A class from start to finish */
+.class-flow { background: var(--grape-700); color: #fff; }
+.class-flow .eyebrow { color: var(--sun-400); }
+.flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; counter-reset: beat; }
+.flow li { counter-increment: beat; background: #fff; color: var(--ink); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 8px; border-top: 10px solid var(--c); }
+.flow li::before { content: counter(beat); font: 600 1.1rem var(--font-display); width: 36px; height: 36px; border-radius: 50%; background: var(--c); color: var(--grape-700); display: grid; place-items: center; }
+.flow p { font-size: 0.98rem; color: var(--ink-soft); }
+@media (max-width: 980px) { .flow { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .flow { grid-template-columns: 1fr; } }
+
+/* What children learn */
+.learn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 40px; }
+.learn article { display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 6px solid var(--c); }
+.learn p { color: var(--ink-soft); font-size: 1rem; }
+@media (max-width: 860px) { .learn { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .learn { grid-template-columns: 1fr; } }
+
+/* Parents */
+.parents { background: var(--leaf-200); }
+.parents .wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(24px, 5vw, 64px); }
+.faq { display: flex; flex-direction: column; gap: 12px; }
+.faq details { background: #fff; border-radius: var(--radius); border: 2px solid var(--vine-700); padding: 4px 20px; }
+.faq summary { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; padding: 14px 0; cursor: pointer; }
+.faq details p { padding-bottom: 16px; color: var(--ink-soft); }
+@media (max-width: 860px) { .parents .wrap { grid-template-columns: 1fr; } }
+
+/* Book */
+.book .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+.book .form { border: 3px solid var(--grape-700); box-shadow: 0 8px 0 var(--grape-700); }
+@media (max-width: 860px) { .book .wrap { grid-template-columns: 1fr; } }
+
+.site-footer { background: var(--grape-700); color: #eadcf6; }
+.site-footer .brand small, .footer-base { color: #cdb5e3; }
+.footer-base { border-top-color: #6c3a94; }
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +228,7 @@
         <a href="#class">A class</a>
         <a href="#learn">What they learn</a>
         <a href="#parents">For parents</a>
-        <a href="../">Ages 7+</a>
+        <a href="../index.html">Ages 7+</a>
         <a class="btn btn-grape" href="#book">Book a trial class</a>
       </nav>
     </div>
@@ -240,14 +438,155 @@
         <a href="#book">Book a trial class</a>
       </div>
       <div class="footer-links">
-        <a href="../">Vine School of Music, ages 7 to adult</a>
+        <a href="../index.html">Vine School of Music, ages 7 to adult</a>
         <a data-contact="facebook" data-keep-text href="#">Facebook</a>
       </div>
       <p class="footer-base">© <span data-year></span> Vine Kids, part of Vine School of Music</p>
     </div>
   </footer>
 
-  <script src="../assets/js/config.js"></script>
-  <script src="../assets/js/site.js"></script>
+  <script>
+/* Vine School of Music: contact details used by both websites.
+   Fill these in once and every page updates. Leave a value empty ("") to hide it. */
+window.VINE = {
+  phone: "",        // shown as typed, e.g. "+233 24 000 0000"
+  whatsapp: "",     // digits only with country code, e.g. "233240000000"
+  email: "",        // e.g. "hello@vineschoolofmusic.com"
+  address: "",      // e.g. "12 Example Street, City"
+  hours: "",        // e.g. "Mon to Sat, 9am to 6pm"
+  facebook: "https://web.facebook.com/vineschoolofmusic/"
+};
+</script>
+  <script>
+/* Shared behaviour for Vine School of Music and Vine Kids. */
+(function () {
+  var cfg = window.VINE || {};
+
+  // Mobile navigation
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.querySelector(".nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  // Contact details from config.js. Rows with no value are removed.
+  var links = {
+    phone: function (v) { return "tel:" + v.replace(/[^+\d]/g, ""); },
+    whatsapp: function (v) { return "https://wa.me/" + v.replace(/\D/g, ""); },
+    email: function (v) { return "mailto:" + v; },
+    facebook: function (v) { return v; }
+  };
+  document.querySelectorAll("[data-contact]").forEach(function (el) {
+    var key = el.getAttribute("data-contact");
+    var value = cfg[key];
+    var row = el.closest("li") || el;
+    if (!value) { row.remove(); return; }
+    if (el.tagName === "A") {
+      el.href = links[key] ? links[key](value) : "#";
+      if (!el.hasAttribute("data-keep-text")) el.textContent = key === "whatsapp" ? "Message us on WhatsApp" : value;
+    } else {
+      el.textContent = value;
+    }
+  });
+
+  document.querySelectorAll("[data-year]").forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+
+  // Enquiry forms: turn the answers into a ready-to-send WhatsApp message or email.
+  document.querySelectorAll("form[data-enquiry]").forEach(function (form) {
+    var status = form.querySelector(".form-status");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var lines = [form.getAttribute("data-enquiry")];
+      form.querySelectorAll("input, select, textarea").forEach(function (f) {
+        if (!f.value.trim()) return;
+        var label = form.querySelector('label[for="' + f.id + '"]');
+        lines.push((label ? label.textContent.trim() : f.name) + ": " + f.value.trim());
+      });
+      var text = lines.join("\n");
+      if (cfg.whatsapp) {
+        window.open("https://wa.me/" + cfg.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+        status.textContent = "WhatsApp is opening with your message. Press send to reach us.";
+      } else if (cfg.email) {
+        window.location.href = "mailto:" + cfg.email + "?subject=" + encodeURIComponent(lines[0]) + "&body=" + encodeURIComponent(text);
+        status.textContent = "Your email app is opening with your message. Press send to reach us.";
+      } else {
+        status.textContent = "We can't take messages here yet. Please reach us on our Facebook page.";
+      }
+    });
+  });
+
+  // Vine Kids xylophone
+  var xylo = document.querySelector("[data-xylophone]");
+  if (xylo) {
+    var ctx = null;
+    var bars = Array.prototype.slice.call(xylo.querySelectorAll("button[data-freq]"));
+    var keys = "asdfghjk";
+
+    function play(bar) {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        ctx = ctx || new AudioCtx();
+        if (ctx.state === "suspended") ctx.resume();
+        var now = ctx.currentTime;
+        var freq = parseFloat(bar.getAttribute("data-freq"));
+        var gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.5, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+        gain.connect(ctx.destination);
+        [[freq, "sine", 1], [freq * 4, "sine", 0.18]].forEach(function (p) {
+          var osc = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = p[1];
+          osc.frequency.value = p[0];
+          g.gain.value = p[2];
+          osc.connect(g);
+          g.connect(gain);
+          osc.start(now);
+          osc.stop(now + 1.2);
+        });
+      }
+      bar.classList.remove("hit");
+      void bar.offsetWidth;
+      bar.classList.add("hit");
+    }
+
+    bars.forEach(function (bar) {
+      bar.addEventListener("pointerdown", function (e) { e.preventDefault(); play(bar); });
+      bar.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(bar); }
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+      var i = keys.indexOf(e.key.toLowerCase());
+      if (i > -1 && bars[i]) play(bars[i]);
+    });
+
+    // "Play me a tune": the scale up and back down.
+    var tune = document.querySelector("[data-tune]");
+    if (tune) {
+      tune.addEventListener("click", function () {
+        var order = [0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, 0];
+        order.forEach(function (n, i) {
+          setTimeout(function () { play(bars[n]); }, i * 260);
+        });
+      });
+    }
+  }
+})();
+</script>
 </body>
 </html>
