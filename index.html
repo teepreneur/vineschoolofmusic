@@ -136,6 +136,23 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 [id] { scroll-margin-top: 84px; }
+
+/* Pricing (both sites) */
+.fee-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+.fee-card { position: relative; display: flex; flex-direction: column; gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(24px, 4vw, 36px); }
+.fee-card.feature { border: 2px solid var(--wine-500); box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--wine-500) 70%, transparent); }
+.fee-tag { position: absolute; top: -13px; left: clamp(24px, 4vw, 36px); background: var(--wine-500); color: #fff; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+.fee-label { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); margin: 0; }
+.fee-price { font-family: var(--font-display); font-weight: 700; font-size: var(--step-3); line-height: 1; margin: 0; color: var(--wine-500); display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.fee-price.small { font-size: var(--step-2); color: var(--ink); }
+.fee-price .cur { font-size: var(--step-1); font-weight: 700; }
+.fee-price .per { font-family: var(--font-body); font-size: var(--step--1); font-weight: 600; color: var(--ink-soft); width: 100%; }
+.fee-list { display: flex; flex-direction: column; gap: 10px; margin: 4px 0 auto; }
+.fee-list li { padding-left: 28px; position: relative; color: var(--ink-soft); font-size: 1rem; }
+.fee-list li::before { content: ""; position: absolute; left: 0; top: 0.35em; width: 15px; height: 15px; background: var(--leaf-500); border-radius: 0 100% 0 100%; }
+.fee-card .btn { align-self: flex-start; margin-top: 6px; }
+.fee-note { margin-top: 20px; font-size: var(--step--1); color: var(--ink-soft); }
+@media (max-width: 680px) { .fee-grid { grid-template-columns: 1fr; } }
 </style>
   <style>
 /* Vine School of Music: deep vine green, sun accent, grape for the Kids link. */
@@ -305,6 +322,7 @@ kbd { font: 700 0.75rem var(--font-body); opacity: 0.6; }
         <a href="#programmes">Programmes</a>
         <a href="#ages">Ages</a>
         <a href="#how">How it works</a>
+        <a href="#fees">Fees</a>
         <a href="#about">About</a>
         <a href="kids/index.html">Vine Kids</a>
         <a class="btn btn-wine" href="#enquire">Book a trial lesson</a>
@@ -546,6 +564,40 @@ kbd { font: 700 0.75rem var(--font-body); opacity: 0.6; }
             <p>Learners share what they have worked on at our concerts.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section fees" id="fees">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Fees</p>
+          <h2>Simple, honest pricing.</h2>
+          <p class="lede">One rate for every instrument. Pay for the lessons you take, and own the instrument you learn on.</p>
+        </div>
+        <div class="fee-grid">
+          <article class="fee-card feature">
+            <p class="fee-label">Lessons</p>
+            <p class="fee-price"><span class="cur">GHS</span> 250<span class="per">per session</span></p>
+            <ul class="fee-list">
+              <li>One-to-one tuition on your chosen instrument</li>
+              <li>Keyboard, guitar, saxophone, drums, voice or theory</li>
+              <li>At the school or as home tuition</li>
+              <li>Beginners through to exam preparation</li>
+            </ul>
+            <a class="btn btn-wine" href="#enquire">Book a trial lesson</a>
+          </article>
+          <article class="fee-card">
+            <p class="fee-label">Your instrument</p>
+            <p class="fee-price small">You provide</p>
+            <ul class="fee-list">
+              <li>Students buy their own instrument, so they can practise at home from day one</li>
+              <li>We will recommend what to buy for your level and budget before you start</li>
+              <li>No hire fees and no deposits</li>
+            </ul>
+            <a class="btn btn-ghost" href="#enquire">Ask what to buy</a>
+          </article>
+        </div>
+        <p class="fee-note">Prices are in Ghana cedis. Message us for sibling rates, group lessons and vacation-school packages.</p>
       </div>
     </section>
 
