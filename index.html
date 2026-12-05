@@ -153,6 +153,20 @@ ul { margin: 0; padding: 0; list-style: none; }
 .fee-card .btn { align-self: flex-start; margin-top: 6px; }
 .fee-note { margin-top: 20px; font-size: var(--step--1); color: var(--ink-soft); }
 @media (max-width: 680px) { .fee-grid { grid-template-columns: 1fr; } }
+
+/* ---- Photography: lively people, music-themed framing (mobile-first) ---- */
+.photo-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+.photo-strip figure { margin: 0; }
+.photo-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); box-shadow: 0 18px 38px -26px rgba(11, 44, 34, .55); }
+.photo-strip figcaption { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; color: var(--vine-900); }
+.photo-strip figcaption::before { content: "\266A"; color: var(--wine-500); font-size: 1.05em; line-height: 1; }
+@media (max-width: 720px) { .photo-strip { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 460px) { .photo-strip { grid-template-columns: 1fr; } }
+
+.photo-band { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 26px 60px -38px rgba(11, 44, 34, .6); }
+.photo-band img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+.photo-band figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 10px; padding: 16px 18px; color: #fff; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; background: linear-gradient(to top, rgba(11, 44, 34, .78), rgba(11, 44, 34, 0)); }
+.photo-band figcaption::before { content: "\266B"; color: var(--sun-400); font-size: 1.1em; }
 </style>
   <style>
 /* Vine School of Music: deep vine green, sun accent, grape for the Kids link. */
@@ -394,6 +408,21 @@ kbd { font: 700 0.75rem var(--font-body); opacity: 0.6; }
       </div>
     </section>
 
+    <section class="section" id="faces" style="padding-bottom:0">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Inside the school</p>
+          <h2>Real lessons. Real people.</h2>
+          <p class="lede">From first notes to full pieces, here is the feel of a Vine lesson, one instrument at a time.</p>
+        </div>
+        <div class="photo-strip">
+          <figure><img src="assets/img/guitar.jpg" alt="A guitar student playing during a lesson" loading="lazy" width="1100" height="821"><figcaption>Guitar</figcaption></figure>
+          <figure><img src="assets/img/sax.jpg" alt="A saxophone lesson in progress" loading="lazy" width="1100" height="821"><figcaption>Saxophone</figcaption></figure>
+          <figure><img src="assets/img/voice.jpg" alt="A singer working through a song with a teacher" loading="lazy" width="1100" height="821"><figcaption>Voice</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="programmes">
       <div class="wrap">
         <div class="section-head">
@@ -610,7 +639,7 @@ kbd { font: 700 0.75rem var(--font-body); opacity: 0.6; }
             <p>Our new early years section. Children sing, clap, move and explore real instruments, and pick up pulse, pitch and listening skills along the way.</p>
             <div class="btn-row"><a class="btn btn-primary" href="kids/index.html">Explore Vine Kids</a></div>
           </div>
-          <div class="kids-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <figure class="photo-band"><img src="assets/img/kids-hero.jpg" alt="Children taking part in a Vine Kids music class" loading="lazy" width="1600" height="905"><figcaption>A Vine Kids class</figcaption></figure>
         </div>
       </div>
     </section>

@@ -7,11 +7,15 @@ Run after editing anything in src/:  python3 build.py
 """
 import base64
 import re
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
 PAGES = ["index.html", "kids/index.html"]
+# Raster photos stay as separate optimised files (inlining megabytes of base64
+# would bloat the HTML); both pages reference them under assets/img/.
+RASTER = (".jpg", ".jpeg", ".png", ".webp", ".avif")
 
 
 def build(page):
@@ -47,5 +51,18 @@ def build(page):
     print("built", page)
 
 
+def copy_images():
+    src_img = SRC / "assets" / "img"
+    if not src_img.is_dir():
+        return
+    out_img = ROOT / "assets" / "img"
+    out_img.mkdir(parents=True, exist_ok=True)
+    for f in sorted(src_img.iterdir()):
+        if f.suffix.lower() in RASTER:
+            shutil.copy2(f, out_img / f.name)
+            print("copied", f.name)
+
+
 for p in PAGES:
     build(p)
+copy_images()
